@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Dashboard - Quiz Master</title>
+</head>
+<body style="font-family:Arial; background:#f4f6f7; margin:0;">
+
+<div style="background:#2980b9; color:white; padding:20px; text-align:center;">
+    <h1>👩‍🏫 Teacher Dashboard</h1>
+    <p>Welcome! Create and manage your quizzes</p>
+</div>
+
+<div style="width:80%; margin:40px auto; background:white; padding:20px; border-radius:10px;">
+
+    <div style="text-align:right; margin-bottom:15px;">
+        <a href="/add_quiz">
+            <button style="padding:10px 20px; font-size:15px;">➕ Add New Quiz</button>
+        </a>
+    </div>
+
+    <h3>Your Quizzes</h3>
+
+    <table border="1" width="100%" cellpadding="10" cellspacing="0"
+           style="border-collapse:collapse; text-align:center;">
+        <tr style="background:#3498db; color:white;">
+            <th>Subject</th>
+            <th>Chapter</th>
+            <th>No. of Questions</th>
+            <th>Actions</th>
+        </tr>
+
+        <!-- No default rows -->
+        <tr>
+            <td colspan="4" style="color:#888;">No quizzes created yet.</td>
+        </tr>
+    </table>
+
+    <br>
+    <div style="text-align:right;">
+        <a href="/logout">
+            <button style="padding:8px 15px;">Logout</button>
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
