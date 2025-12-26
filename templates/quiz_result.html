@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Result</title>
+</head>
+<body style="font-family:Arial; background:#f4f6f7; text-align:center;">
+
+<div style="margin:100px auto; width:40%; background:white; padding:30px; border-radius:10px;">
+    <h2>✅ Quiz Completed!</h2>
+    <h3>{{ quiz.subject }} - {{ quiz.chapter }}</h3>
+
+    <p>Your Score:</p>
+    <h1>{{ score }} / {{ total }}</h1>
+
+    <a href="{{ url_for('student_dashboard') }}">
+        <button style="padding:10px 20px;">Back to Dashboard</button>
+    </a>
+</div>
+
+</body>
+</html>

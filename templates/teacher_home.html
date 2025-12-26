@@ -3,46 +3,103 @@
 <head>
     <title>Teacher Dashboard - Quiz Master</title>
 </head>
-<body style="font-family:Arial; background:#f4f6f7; margin:0;">
 
-<div style="background:#2980b9; color:white; padding:20px; text-align:center;">
-    <h1>👩‍🏫 Teacher Dashboard</h1>
-    <p>Welcome! Create and manage your quizzes</p>
-</div>
+<body style="font-family:Arial; background:#eef2f5; margin:0;">
 
-<div style="width:80%; margin:40px auto; background:white; padding:20px; border-radius:10px;">
-
-    <div style="text-align:right; margin-bottom:15px;">
-        <a href="/add_quiz">
-            <button style="padding:10px 20px; font-size:15px;">➕ Add New Quiz</button>
-        </a>
+    <!-- Header -->
+    <div style="background:#064e3b; color:white; padding:20px; text-align:center;">
+        <h1>👩‍🏫 Teacher Dashboard</h1>
+        <p>Welcome! Create and manage your quizzes</p>
     </div>
 
-    <h3>Your Quizzes</h3>
+    <div style="width:80%; margin:40px auto; background:white;
+                padding:20px; border-radius:10px;">
 
-    <table border="1" width="100%" cellpadding="10" cellspacing="0"
-           style="border-collapse:collapse; text-align:center;">
-        <tr style="background:#3498db; color:white;">
-            <th>Subject</th>
-            <th>Chapter</th>
-            <th>No. of Questions</th>
-            <th>Actions</th>
-        </tr>
+        <!-- Add Quiz Button -->
+        <div style="text-align:right; margin-bottom:15px;">
+            <a href="{{ url_for('add_quiz') }}">
+                <button style="padding:10px 20px; font-size:15px;
+                               background:#064e3b; color:white;
+                               border:none; border-radius:6px;">
+                    ➕ Add New Quiz
+                </button>
+            </a>
+        </div>
 
-        <!-- No default rows -->
-        <tr>
-            <td colspan="4" style="color:#888;">No quizzes created yet.</td>
-        </tr>
-    </table>
+        <h3 style="color:#064e3b;">Your Quizzes</h3>
 
-    <br>
-    <div style="text-align:right;">
-        <a href="/logout">
-            <button style="padding:8px 15px;">Logout</button>
-        </a>
+        <!-- 🔍 Search Bar -->
+        <form method="get" action="{{ url_for('teacher_home') }}"
+              style="margin-bottom:15px;">
+            <input type="text" name="q"
+                   placeholder="Search by subject or chapter"
+                   value="{{ request.args.get('q','') }}"
+                   style="padding:8px; width:250px;
+                          border:1px solid #064e3b; border-radius:4px;">
+            <button type="submit"
+                    style="padding:8px 15px;
+                           background:#064e3b; color:white;
+                           border:none; border-radius:4px;">
+                Search
+            </button>
+        </form>
+
+        <table border="1" width="100%" cellpadding="10" cellspacing="0"
+               style="border-collapse:collapse; text-align:center;">
+            <tr style="background:#064e3b; color:white;">
+                <th>Subject</th>
+                <th>Chapter</th>
+                <th>No. of Questions</th>
+                <th>Actions</th>
+            </tr>
+
+            {% if quizzes %}
+                {% for q in quizzes %}
+                <tr>
+                    <td>{{ q.subject }}</td>
+                    <td>{{ q.chapter }}</td>
+                    <td>{{ q.num_questions }}</td>
+                    <td>
+                        <a href="{{ url_for('add_question', quiz_id=q.id) }}"
+                           style="color:#064e3b; text-decoration:none;">
+                            ➕ Add Questions
+                        </a>
+                        |
+                        <a href="{{ url_for('delete_quiz', quiz_id=q.id) }}"
+                           onclick="return confirm('Delete this quiz?')"
+                           style="color:#c0392b; text-decoration:none;">
+                            ❌ Delete
+                        </a>
+                        <br>
+                        <a href="{{ url_for('edit_quiz', quiz_id=q.id) }}"
+                           style="color:#064e3b; text-decoration:none;">
+                            ✏️ Edit
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+            <tr>
+                <td colspan="4" style="color:#888;">
+                    No quizzes found.
+                </td>
+            </tr>
+            {% endif %}
+        </table>
+
+        <br>
+
+        <div style="text-align:right;">
+            <a href="/logout">
+                <button style="padding:8px 15px;
+                               background:#064e3b; color:white;
+                               border:none; border-radius:6px;">
+                    Logout
+                </button>
+            </a>
+        </div>
+
     </div>
-
-</div>
 
 </body>
 </html>

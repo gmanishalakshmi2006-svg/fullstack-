@@ -1,1 +1,39 @@
-<p> welcome Teacher gmanishalakshmi2006-svg</p>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ 'Edit Quiz' if quiz else 'Add Quiz' }} - Quiz Master</title>
+</head>
+<body style="font-family:Arial; background:#f4f6f7; margin:0;">
+
+<div style="background:#2980b9; color:white; padding:20px; text-align:center;">
+    <h2>{{ '✏️ Edit Quiz' if quiz else '➕ Add New Quiz' }}</h2>
+</div>
+
+<div style="width:40%; margin:40px auto; background:white; padding:30px; border-radius:10px;">
+
+    <form method="post">
+        <input type="text" name="subject" placeholder="Subject" required
+               value="{{ quiz.subject if quiz else '' }}"
+               style="width:100%; padding:10px;"><br><br>
+
+        <input type="text" name="chapter" placeholder="Chapter" required
+               value="{{ quiz.chapter if quiz else '' }}"
+               style="width:100%; padding:10px;"><br><br>
+
+        <input type="number" name="num_questions" placeholder="No. of Questions" required
+               value="{{ quiz.num_questions if quiz else '' }}"
+               style="width:100%; padding:10px;"><br><br>
+
+        <button type="submit" style="padding:10px 20px;">
+            {{ 'Update Quiz' if quiz else 'Save Quiz' }}
+        </button>
+
+        <a href="{{ url_for('teacher_home') }}">
+            <button type="button" style="padding:10px 20px;">Cancel</button>
+        </a>
+    </form>
+
+</div>
+
+</body>
+</html>

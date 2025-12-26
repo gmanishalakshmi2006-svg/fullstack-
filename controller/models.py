@@ -50,3 +50,34 @@ class Quiz(db.Model):
     subject = db.Column(db.String(100), nullable=False)
     chapter = db.Column(db.String(100), nullable=False)
     num_questions = db.Column(db.Integer, nullable=False)
+
+class Question(db.Model):
+    __tablename__ = "questions"
+    id = db.Column(db.Integer, primary_key=True)
+    quiz_id = db.Column(db.Integer, db.ForeignKey('quizzes.id'), nullable=False)
+    question_text = db.Column(db.String(300), nullable=False)
+    
+    options = db.relationship("Option", backref="question", lazy=True)
+
+class Option(db.Model):
+    __tablename__ = "options"
+    id = db.Column(db.Integer, primary_key=True)
+    question_id = db.Column(db.Integer, db.ForeignKey('questions.id'), nullable=False)
+    option_text = db.Column(db.String(200), nullable=False)
+    is_correct = db.Column(db.Boolean, default=False)
+
+
+class StudentAttempt(db.Model):
+    __tablename__ = "student_attempts"
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id'), nullable=False)
+    quiz_id = db.Column(db.Integer, db.ForeignKey('quizzes.id'), nullable=False)
+    score = db.Column(db.Integer, default=0)
+
+
+class StudentAnswer(db.Model):
+    __tablename__ = "student_answers"
+    id = db.Column(db.Integer, primary_key=True)
+    attempt_id = db.Column(db.Integer, db.ForeignKey('student_attempts.id'), nullable=False)
+    question_id = db.Column(db.Integer, db.ForeignKey('questions.id'), nullable=False)
+    selected_option_id = db.Column(db.Integer, db.ForeignKey('options.id'), nullable=False)

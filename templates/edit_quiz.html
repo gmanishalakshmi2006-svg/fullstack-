@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Quiz - Quiz Master</title>
+</head>
+<body style="font-family:Arial; background:#f4f6f7;">
+
+<div style="width:40%; margin:80px auto; background:white; padding:30px; border-radius:10px;">
+    <h2>✏️ Edit Quiz</h2>
+
+    <form method="post">
+        <input type="text" name="subject" value="{{ quiz.subject }}" required
+               style="width:100%; padding:10px;"><br><br>
+
+        <input type="text" name="chapter" value="{{ quiz.chapter }}" required
+               style="width:100%; padding:10px;"><br><br>
+
+        <input type="number" name="num_questions" value="{{ quiz.num_questions }}" required
+               style="width:100%; padding:10px;"><br><br>
+
+        <button type="submit" style="padding:10px 20px;">Update Quiz</button>
+        <a href="{{ url_for('teacher_home') }}">Cancel</a>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Quiz - Quiz Master</title>
+</head>
+<body style="font-family:Arial; background:#f4f6f7;">
+
+<div style="width:40%; margin:40px auto; background:white; padding:25px; border-radius:10px;">
+    <h2>➕ Add New Quiz</h2>
+
+    <form method="post">
+        <input type="text" name="subject" placeholder="Subject" required
+               style="width:100%; padding:10px;"><br><br>
+
+        <input type="text" name="chapter" placeholder="Chapter" required
+               style="width:100%; padding:10px;"><br><br>
+
+        <input type="number" name="num_questions" placeholder="No. of Questions" required
+               style="width:100%; padding:10px;"><br><br>
+
+        <button type="submit" style="padding:10px 20px;">Save Quiz</button>
+        <a href="{{ url_for('teacher_home') }}">
+            <button type="button">Back</button>
+        </a>
+    </form>
+</div>
+
+</body>
+</html>

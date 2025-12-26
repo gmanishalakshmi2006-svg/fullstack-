@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Question - Quiz Master</title>
+</head>
+<body style="font-family:Arial; background:#f4f6f7;">
+
+<div style="width:50%; margin:40px auto; background:white; padding:25px; border-radius:10px;">
+    <h2>Add Question</h2>
+    <p><b>{{ quiz.subject }}</b> - {{ quiz.chapter }}</p>
+
+    <form method="post">
+        <textarea name="question" placeholder="Enter question" required
+                  style="width:100%; padding:10px;"></textarea><br><br>
+
+        <input type="text" name="option1" placeholder="Option 1" required style="width:100%; padding:8px;"><br><br>
+        <input type="text" name="option2" placeholder="Option 2" required style="width:100%; padding:8px;"><br><br>
+        <input type="text" name="option3" placeholder="Option 3" required style="width:100%; padding:8px;"><br><br>
+        <input type="text" name="option4" placeholder="Option 4" required style="width:100%; padding:8px;"><br><br>
+
+        <p><b>Select Correct Answer:</b></p>
+        <label><input type="radio" name="correct" value="1" required> Option 1</label><br>
+        <label><input type="radio" name="correct" value="2"> Option 2</label><br>
+        <label><input type="radio" name="correct" value="3"> Option 3</label><br>
+        <label><input type="radio" name="correct" value="4"> Option 4</label><br><br>
+
+        <button type="submit" style="padding:10px 20px;">Save Question</button>
+        <a href="{{ url_for('teacher_home') }}">
+            <button type="button">Back</button>
+        </a>
+    </form>ac
+</div>
+
+</body>
+</html>

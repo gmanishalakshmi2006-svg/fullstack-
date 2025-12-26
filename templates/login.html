@@ -3,6 +3,7 @@
 <head>
     <title>Login - Quiz Master</title>
 </head>
+
 <body style="font-family: Arial; background:#f2f2f2; margin:0;">
 
     <div style="background:#2c3e50; color:white; padding:20px; text-align:center;">
@@ -10,7 +11,8 @@
         <p>Login to Continue</p>
     </div>
 
-    <div style="width:35%; margin:60px auto; background:white; padding:30px; border-radius:10px; text-align:center;">
+    <div style="width:35%; margin:60px auto; background:white;
+                padding:30px; border-radius:10px; text-align:center;">
 
         <h2>Login</h2>
 
@@ -19,15 +21,21 @@
         {% endif %}
 
         <form method="POST">
-            <input type="email" name="email" placeholder="Email" required style="width:90%;padding:10px;margin:10px 0;"><br>
+            <input type="email" name="email" placeholder="Email" required
+                   style="width:90%; padding:10px; margin:10px 0;"><br>
 
-            <input type="password" name="password" placeholder="Password" required style="width:90%;padding:10px;margin:10px 0;"><br>
+            <input type="password" name="password" placeholder="Password" required
+                   style="width:90%; padding:10px; margin:10px 0;"><br>
 
-            <button type="submit" style="padding:12px 25px;font-size:16px;">Login</button>
+            <button type="submit"
+                    style="padding:12px 25px; font-size:16px;">
+                Login
+            </button>
         </form>
 
         <p style="margin-top:15px;">
-            New user? <a href="{{ url_for('register') }}">Register here</a>
+            New user?
+            <a href="{{ url_for('register') }}">Register here</a>
         </p>
 
     </div>

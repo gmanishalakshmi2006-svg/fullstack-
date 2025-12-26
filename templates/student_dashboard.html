@@ -3,43 +3,109 @@
 <head>
     <title>Student Dashboard - Quiz Master</title>
 </head>
-<body style="font-family:Arial; background:#ecf0f1; margin:0;">
+<body style="font-family:Arial, sans-serif; background:#eef2f5; margin:0;">
 
-<div style="background:#27ae60; color:white; padding:20px; text-align:center;">
-    <h1>🎓 Student Dashboard</h1>
-    <p>Select Quiz to Start</p>
+<!-- 🌿 Top Navbar -->
+<div style="background:#064e3b;
+            color:white; padding:15px 25px;
+            display:flex; justify-content:space-between; align-items:center;
+            box-shadow:0 2px 5px rgba(0,0,0,0.2);">
+
+    <div style="font-size:22px; font-weight:bold;">
+        🧠 Quiz Master
+    </div>
+
+    <!-- 👤 Profile on Right -->
+    <div style="display:flex; align-items:center; gap:15px;">
+        <div style="text-align:right;">
+            <div style="font-weight:bold;">{{ user.username }}</div>
+            <div style="font-size:12px;">{{ user.email }}</div>
+        </div>
+        <div style="width:40px; height:40px; background:#fff; color:#064e3b;
+                    border-radius:50%; display:flex; align-items:center;
+                    justify-content:center; font-weight:bold;">
+            {{ user.username[0]|upper }}
+        </div>
+        <a href="/logout" style="color:white; text-decoration:none;">
+            🚪 Logout
+        </a>
+    </div>
 </div>
 
-<div style="width:80%; margin:40px auto; background:white; padding:20px; border-radius:10px;">
-    
-    <h3>Available Quizzes</h3>
+<!-- 🎓 Header -->
+<div style="background:#0f766e; color:white; padding:30px; text-align:center;">
+    <h1 style="margin:0;">🎓 Student Dashboard</h1>
+    <p style="margin:5px 0 0;">Welcome! Attempt quizzes and track your learning</p>
+</div>
 
-    <table border ></table>="1" width="100%" cellpadding="10" cellspacing="0"
+<!-- 📦 Main Container -->
+<div style="width:85%; margin:40px auto; background:white;
+            padding:25px; border-radius:12px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+
+    <h3 style="margin-top:0; color:#064e3b;">Available Quizzes</h3>
+
+    <!-- 🔍 Search -->
+    <div style="margin-bottom:15px; text-align:right;">
+        <input type="text" id="searchInput"
+               placeholder="🔍 Search by subject or chapter..."
+               onkeyup="filterQuizzes()"
+               style="padding:10px; width:260px;
+                      border:1px solid #064e3b; border-radius:20px;">
+    </div>
+
+    <table id="quizTable" border="1" width="100%" cellpadding="10" cellspacing="0"
            style="border-collapse:collapse; text-align:center;">
-        <tr style="background:#2ecc71; color:white;">
+        <tr style="background:#064e3b; color:white;">
             <th>Subject</th>
             <th>Chapter</th>
             <th>No. of Questions</th>
             <th>Action</th>
         </tr>
 
-        <tr>
-            <td>Maths</td>
-            <td>Algebra</td>
-            <td>10</td>
-            <td><a href="/quiz"><button>Start</button></a></td>
-        </tr>
-
-        <tr>
-            <td>Science</td>
-            <td>Solar System</td>
-            <td>8</td>
-            <td><a href="/quiz"><button>Start</button></a></td>
-        </tr>
-
+        {% if quizzes %}
+            {% for q in quizzes %}
+            <tr>
+                <td>{{ q.subject }}</td>
+                <td>{{ q.chapter }}</td>
+                <td>{{ q.num_questions }}</td>
+                <td>
+                    <a href="{{ url_for('start_quiz', quiz_id=q.id) }}"
+                       style="background:#064e3b; color:white;
+                              padding:6px 12px; border-radius:6px;
+                              text-decoration:none;">
+                        ▶️ Start
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="4" style="color:#888;">No quizzes available.</td>
+            </tr>
+        {% endif %}
     </table>
-
 </div>
+
+<!-- 🧠 Search Script -->
+<script>
+function filterQuizzes() {
+    let input = document.getElementById("searchInput");
+    let filter = input.value.toLowerCase();
+    let table = document.getElementById("quizTable");
+    let rows = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < rows.length; i++) {
+        let subject = rows[i].getElementsByTagName("td")[0];
+        let chapter = rows[i].getElementsByTagName("td")[1];
+
+        if (subject && chapter) {
+            let text = (subject.textContent + " " + chapter.textContent).toLowerCase();
+            rows[i].style.display = text.includes(filter) ? "" : "none";
+        }
+    }
+}
+</script>
 
 </body>
 </html>
